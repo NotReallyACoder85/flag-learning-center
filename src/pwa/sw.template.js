@@ -4,6 +4,7 @@ const VERSION = '__VERSION__';
 const CACHE = 'flc-' + VERSION;
 const FILES = __FILES__;
 const INDEX = new URL('index.html', self.registration.scope).href;
+const ROOT = new URL(self.registration.scope).pathname;
 // Files are versioned by the build, so ignore Vary headers (some hosts send Vary: Origin, which makes module scripts miss the cache).
 const MATCH = { ignoreVary: true };
 
@@ -45,7 +46,10 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   if (req.mode === 'navigate') {
-    // The app is a single page: always answer page loads with the cached shell.
+    // Only the Learning Center's own address gets the cached shell. Other tools on this site
+    // (like /lineups/) are separate pages, so let the browser load them normally.
+    const path = new URL(req.url).pathname;
+    if (path !== ROOT && path !== ROOT + 'index.html') return;
     event.respondWith(caches.match(INDEX, MATCH).then((hit) => hit || fetch(req)));
     return;
   }
