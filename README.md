@@ -6,6 +6,23 @@ Phone-first web app that teaches our 5th-grade flag football offense: formations
 
 Requirements: [docs/BRD.md](docs/BRD.md). Review list for the coach: [docs/REVIEW-CHECKLIST.md](docs/REVIEW-CHECKLIST.md). Visual/behavior reference: [docs/reference/prototype-v2.html](docs/reference/prototype-v2.html).
 
+## What lives on this site
+
+One repo, one site, one folder per tool. Each tool has its own link, so you can send people only what they need.
+
+| Tool | Folder | Link | Status |
+|---|---|---|---|
+| Learning Center | the app itself (`index.html`, `src/`) | [/flag-learning-center/](https://notreallyacoder85.github.io/flag-learning-center/) | Live |
+| Coaches' lineup board | `public/lineups/` | [/flag-learning-center/lineups/](https://notreallyacoder85.github.io/flag-learning-center/lineups/) | Ready, live after the next deploy |
+| Playbook | `public/playbook/` | `/flag-learning-center/playbook/` | Planned, not added yet |
+| Offer letters | `public/offers/` | `/flag-learning-center/offers/` | Planned, not added yet. Must be password protected first |
+
+To add a tool, put its finished page at `public/<name>/index.html` and publish. The Learning Center's offline mode leaves those folders alone.
+
+**This repo is public.** Anyone can read every file in it, even ones with no link. Never commit player names, photos or the roster. A page that needs them must keep them locked: the lineup board holds none, and loads them from its database only after the coaches' password.
+
+`public/lineups/index.html` is a finished build, so don't edit it by hand.
+
 ## Run it
 
 ```bash

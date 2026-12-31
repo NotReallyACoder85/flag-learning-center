@@ -9,7 +9,11 @@ const walk = (dir, base = dir) =>
     return e.isDirectory() ? walk(p, base) : [path.relative(base, p).split(path.sep).join('/')];
   });
 
-// After the build, write sw.js that precaches every emitted file (so the app works offline).
+// A folder in public/ with its own index.html is a separate tool (like public/lineups/), not part of the Learning Center.
+const isSeparateTool = (outDir, f) => f.includes('/') && fs.existsSync(path.join(outDir, f.split('/')[0], 'index.html'));
+
+// After the build, write sw.js that precaches every Learning Center file (so the app works offline).
+// Separate tools are left out, so players' phones never download the coaches' pages.
 function precacheServiceWorker() {
   let outDir;
   return {
@@ -17,7 +21,7 @@ function precacheServiceWorker() {
     apply: 'build',
     configResolved(c) { outDir = path.resolve(c.root, c.build.outDir); },
     closeBundle() {
-      const files = walk(outDir).filter((f) => f !== 'sw.js' && !f.split('/').some((p) => p.startsWith('.')));
+      const files = walk(outDir).filter((f) => f !== 'sw.js' && !f.split('/').some((p) => p.startsWith('.')) && !isSeparateTool(outDir, f));
       const tpl = fs.readFileSync(path.resolve('src/pwa/sw.template.js'), 'utf8');
       // the cache name changes whenever any file, or the worker itself, changes
       const hash = crypto.createHash('sha1').update(tpl);
